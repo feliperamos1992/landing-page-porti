@@ -55,7 +55,7 @@ body {
 
 main {
   overflow-x: clip;
-  padding-top: var(--header-height);
+  padding-top: calc(var(--header-height) - 1px); /* 1 px de sobreposição evita fresta com zoom fracionado */
 }
 
 a {
