@@ -3,28 +3,64 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IPJG</title>
+    <title>Igreja Presbiteriana do Jardim da Glória</title>
+    <meta name="theme-color" content="#0B1530" />
     <meta
       name="description"
-      content="Landing page institucional com programações, departamentos, liderança, LGPD e dízimos."
+      content="Igreja Presbiteriana do Jardim da Glória — Reformada e confessional desde 1961. Cultos, EBD, departamentos, liderança e canais oficiais."
     />
-    <link rel="icon" type="image/png" href="imagens/favicon.png" />
-    <link rel="apple-touch-icon" href="imagens/logo-ipjg.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://ipdojardimdagloria.org.br/" />
+    <meta property="og:title" content="Igreja Presbiteriana do Jardim da Glória" />
+    <meta
+      property="og:description"
+      content="Reformada e confessional desde 1961. Venha adorar conosco: Av. Lacerda Franco, 1474 · Aclimação · São Paulo."
+    />
+    <meta property="og:image" content="https://ipdojardimdagloria.org.br/imagens/logos/og-ipjg.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="icon" type="image/png" sizes="512x512" href="imagens/logos/favicon-512.png" />
+    <link rel="icon" type="image/svg+xml" href="imagens/logos/ipjg-simbolo-azul.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="imagens/logos/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,500&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- Arco da porta (Manual, pág. 13): r = 0,62L, lados retos. Recorte da foto do hero, L = 100 × A = 154,83. -->
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="arco-porta" clipPathUnits="objectBoundingBox">
+          <path d="M0 1 L0 .39288 A.62 .40044 0 0 1 .5 0 A.62 .40044 0 0 1 1 .39288 L1 1 Z" />
+        </clipPath>
+      </defs>
+    </svg>
+
     <main>
-      <header class="site-header">
-        <a class="brand" href="#inicio" aria-label="Voltar para o início">
-          <span class="brand-mark">
-            <img src="imagens/logo-ipjg.png" alt="Logo da Igreja Presbiteriana do Jardim da Glória" />
-          </span>
-          <span>
-            <strong>Igreja Presbiteriana do Jardim da Glória</strong>
-          </span>
+      <header class="site-header on-dark" data-site-header>
+        <a class="brand" href="#inicio" aria-label="Igreja Presbiteriana do Jardim da Glória — voltar ao início">
+          <img class="logo-horizontal" src="imagens/logos/ipjg-horizontal-branca.svg" width="240" height="107" alt="" />
+          <img class="logo-symbol" src="imagens/logos/ipjg-simbolo-branca.svg" width="48" height="48" alt="" />
+          <img class="logo-print" src="imagens/logos/ipjg-horizontal-preta.svg" width="240" height="107" alt="" />
         </a>
 
-        <nav class="main-nav" aria-label="Menu principal">
+        <button
+          class="menu-button"
+          type="button"
+          data-menu-button
+          aria-expanded="false"
+          aria-controls="menu-principal"
+        >
+          Menu
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg>
+        </button>
+
+        <nav id="menu-principal" class="main-nav" aria-label="Menu principal">
           <a href="#inicio">Início</a>
           <a href="#departamentos">Departamentos</a>
           <a href="#lgpd">LGPD</a>
@@ -33,6 +69,7 @@
           <a href="#contato">Contato</a>
           <a href="#dizimos">Dízimos e ofertas</a>
           <a
+            class="nav-members"
             href="https://ipdojardimdagloria.org.br/login"
             target="_blank"
             rel="noopener noreferrer"
@@ -42,10 +79,11 @@
         </nav>
       </header>
 
-      <section id="inicio" class="hero-section">
+      <section id="inicio" class="hero-section on-dark">
+        <img class="watermark" src="imagens/logos/ipjg-simbolo-branca.svg" alt="" aria-hidden="true" />
         <div class="hero-copy reveal">
           <p class="eyebrow">Bem-vindo à nossa comunidade</p>
-          <h1>Uma igreja viva para encontrar Deus e caminhar com pessoas.</h1>
+          <h1>Uma igreja viva para encontrar <em>Deus</em></h1>
           <p class="hero-text">
             Um espaço de fé, acolhimento e serviço para quem deseja crescer em
             comunhão, participar das programações e conhecer melhor a vida da
@@ -57,8 +95,15 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal" aria-label="Imagem institucional de uma igreja">
-          <div class="hero-photo"></div>
+        <div class="hero-visual reveal">
+          <div class="arch-photo duotone">
+            <img class="hero-photo" src="imagens/hero.jpg" width="1012" height="1800" alt="Interior do templo, com o corredor central, os bancos e a cruz ao fundo" />
+          </div>
+          <!-- Contorno duplo, como o batente: dois arcos r = 0,62L com a mesma linha de nascença. -->
+          <svg class="arch-outline" viewBox="0 0 120 168" aria-hidden="true" focusable="false">
+            <path class="arch-outer" d="M2 168 V74 A71.92 71.92 0 0 1 60 3.44 A71.92 71.92 0 0 1 118 74 V168" />
+            <path class="arch-inner" d="M6 168 V74 A66.96 66.96 0 0 1 60 8.3 A66.96 66.96 0 0 1 114 74 V168" />
+          </svg>
         </div>
       </section>
 
@@ -81,34 +126,30 @@
       </section>
 
       <section class="photo-story" aria-label="Fotos da igreja">
-        <figure class="story-card story-large">
+        <figure class="story-card story-large duotone">
           <img src="imagens/salao.jpg" alt="Igreja reunida durante o culto" />
           <figcaption>Uma comunidade reunida em adoração.</figcaption>
         </figure>
-        <figure class="story-card">
+        <figure class="story-card duotone">
           <img src="imagens/biblia.jpg" alt="Bíblia aberta sobre a mesa da igreja" />
           <figcaption>Palavra, comunhão e cuidado no centro da caminhada.</figcaption>
         </figure>
       </section>
 
-      <section id="departamentos" class="content-section blue-section">
+      <section id="departamentos" class="content-section departments-section">
         <div class="section-heading">
           <p class="eyebrow">Departamentos</p>
-          <h2>Encontre um lugar para pertencer, servir e amadurecer.</h2>
+          <h2>Um lugar para pertencer e <em>servir</em></h2>
         </div>
         <div class="department-carousel">
           <div class="carousel-actions" aria-label="Controles do carrossel de departamentos">
-            <button class="carousel-button" type="button" data-carousel-prev aria-label="Departamento anterior">
-              ‹
-            </button>
-            <button class="carousel-button" type="button" data-carousel-next aria-label="Próximo departamento">
-              ›
-            </button>
+            <button class="carousel-button" type="button" data-carousel-prev aria-label="Departamento anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+            <button class="carousel-button" type="button" data-carousel-next aria-label="Próximo departamento"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
           </div>
 
           <div class="department-track" data-department-track tabindex="0" aria-label="Departamentos da igreja">
             <article class="department-card department-photo-card department-saf">
-              <img src="imagens/departamento-saf.jpg" alt="Mulheres da SAF reunidas na igreja" />
+              <div class="department-photo duotone"><img src="imagens/departamento-saf.jpg" alt="Mulheres da SAF reunidas na igreja" /></div>
               <h3>SAF</h3>
               <p>
                 A <strong>Sociedade Auxiliadora Feminina</strong> é o ministério
@@ -118,7 +159,7 @@
             </article>
 
             <article class="department-card department-photo-card department-ucp">
-              <img src="imagens/criancas.jpg" alt="Crianças da UCP reunidas na igreja" />
+              <div class="department-photo duotone"><img src="imagens/criancas.jpg" alt="Crianças da UCP reunidas na igreja" /></div>
               <h3>UCP</h3>
               <p>
                 <strong>União de Crianças Presbiterianas</strong> une crianças
@@ -128,7 +169,7 @@
             </article>
 
             <article class="department-card department-photo-card department-upa">
-              <img src="imagens/upa.jpg" alt="Adolescentes da UPA reunidos em comunhão" />
+              <div class="department-photo duotone"><img src="imagens/upa.jpg" alt="Adolescentes da UPA reunidos em comunhão" /></div>
               <h3>UPA</h3>
               <p>
                 <strong>União Presbiteriana de Adolescentes</strong>, grupo para
@@ -138,7 +179,7 @@
             </article>
 
             <article class="department-card department-photo-card department-ump">
-              <img src="imagens/ump.jpg" alt="Jovens da UMP reunidos em comunhão" />
+              <div class="department-photo duotone"><img src="imagens/ump.jpg" alt="Jovens da UMP reunidos em comunhão" /></div>
               <h3>UMP</h3>
               <p>
                 <strong>União de Mocidade Presbiteriana</strong> reúne jovens
@@ -148,7 +189,7 @@
             </article>
 
             <article class="department-card department-photo-card department-casais">
-              <img src="imagens/casais.jpeg" alt="Casais da igreja reunidos em comunhão" />
+              <div class="department-photo duotone"><img src="imagens/casais.jpeg" alt="Casais da igreja reunidos em comunhão" /></div>
               <h3>Casais</h3>
               <p>
                 Fortalecimento matrimonial, edificação de famílias, estudos,
@@ -162,7 +203,7 @@
       <section id="lgpd" class="content-section split-section lgpd-section">
         <div class="section-heading">
           <p class="eyebrow">LGPD</p>
-          <h2>Transparência e respeito no cuidado com dados pessoais.</h2>
+          <h2>Transparência e <em>respeito</em> no cuidado com dados pessoais.</h2>
         </div>
         <div class="info-panel">
           <p>
@@ -173,52 +214,56 @@
         </div>
       </section>
 
-      <section id="programacoes" class="content-section schedule-section">
+      <section id="programacoes" class="content-section schedule-section on-dark">
         <div class="section-heading">
-          <p class="eyebrow">Programações</p>
-          <h2>Escolha um encontro e venha caminhar com a gente.</h2>
+          <p class="meta-line">
+            <span>Domingos</span><i aria-hidden="true"></i><span>Programação</span><i aria-hidden="true"></i><span>Semanal</span>
+          </p>
+          <h2>Venha caminhar <em>conosco</em></h2>
         </div>
-        <figure class="program-photo">
-          <img src="imagens/pulpito.jpg" alt="Púlpito com Bíblia aberta visto do salão da igreja" />
-        </figure>
-        <div class="schedule-list">
-          <article class="schedule-item">
-            <span>Domingo</span>
-            <h3>Culto matutino</h3>
-            <strong>09:30</strong>
-          </article>
-          <article class="schedule-item">
-            <span>Domingo</span>
-            <h3>Escola Dominical</h3>
-            <strong>10:50</strong>
-          </article>
-          <article class="schedule-item">
-            <span>Domingo</span>
-            <h3>Culto vespertino</h3>
-            <strong>18:00</strong>
-          </article>
-          <article class="schedule-item">
-            <span>Quarta-feira</span>
-            <h3>Estudo</h3>
-            <strong>20:00</strong>
-          </article>
-          <article class="schedule-item">
-            <span>Sexta-feira</span>
-            <h3>PG - Pequeno Grupo</h3>
-            <strong>20:00</strong>
-          </article>
+        <div class="schedule-layout">
+          <figure class="program-photo duotone">
+            <img src="imagens/pulpito.jpg" alt="Púlpito com Bíblia aberta visto do salão da igreja" />
+          </figure>
+          <div class="schedule-list">
+            <article class="schedule-item">
+              <span>Domingo</span>
+              <h3>Culto matutino</h3>
+              <strong>9h30</strong>
+            </article>
+            <article class="schedule-item">
+              <span>Domingo</span>
+              <h3>Escola Dominical</h3>
+              <strong>11h</strong>
+            </article>
+            <article class="schedule-item">
+              <span>Domingo</span>
+              <h3>Culto vespertino</h3>
+              <strong>18h</strong>
+            </article>
+            <article class="schedule-item">
+              <span>Quarta-feira</span>
+              <h3>Estudo</h3>
+              <strong>20h</strong>
+            </article>
+            <article class="schedule-item">
+              <span>Sexta-feira</span>
+              <h3>PG - Pequeno Grupo</h3>
+              <strong>20h</strong>
+            </article>
+          </div>
         </div>
       </section>
 
       <section id="lideranca" class="content-section leadership-section">
         <div class="section-heading">
           <p class="eyebrow">Liderança</p>
-          <h2>Líderes que acompanham a igreja com zelo e responsabilidade.</h2>
+          <h2>Líderes que acompanham com <em>zelo</em></h2>
         </div>
 
         <div class="leadership-layout">
           <article class="pastor-card">
-            <div class="pastor-photo-placeholder">
+            <div class="pastor-photo duotone">
               <img src="imagens/pastor.jpg" alt="Foto do Rev. André Silvério" />
             </div>
             <div>
@@ -266,30 +311,30 @@
           <article class="leader-list-card">
             <span class="leader-label">Presbíteros</span>
             <ul>
-              <li>Douglas Guedes</li>
-              <li>Luiz Caetano</li>
-              <li>Luiz Carlos Matias</li>
-              <li>Rodrigo Carrijo</li>
+              <li>Presb. Douglas Guedes</li>
+              <li>Presb. Luiz Caetano</li>
+              <li>Presb. Luiz Carlos Matias</li>
+              <li>Presb. Rodrigo Carrijo</li>
             </ul>
           </article>
 
           <article class="leader-list-card">
             <span class="leader-label">Diáconos</span>
             <ul>
-              <li>Guilherme Molin</li>
-              <li>Israel Souto</li>
-              <li>Luciano Costa</li>
-              <li>Matheus Backa</li>
-              <li>Ronaldo Heitor</li>
+              <li>Diác. Guilherme Molina</li>
+              <li>Diác. Luciano Costa</li>
+              <li>Diác. Matheus Backa</li>
+              <li>Diác. Ronaldo Heitor</li>
             </ul>
           </article>
         </div>
       </section>
 
-      <section id="dizimos" class="content-section split-section">
+      <section id="dizimos" class="content-section split-section giving-section on-dark">
+        <img class="watermark" src="imagens/logos/ipjg-simbolo-branca.svg" alt="" aria-hidden="true" />
         <div class="section-heading">
           <p class="eyebrow">Dízimos e ofertas</p>
-          <h2>Generosidade que sustenta cuidado, missão e serviço.</h2>
+          <h2>Generosidade que sustenta a <em>missão</em></h2>
           <p class="section-text">
             Você pode contribuir usando os dados bancários da igreja ou a chave
             Pix abaixo. Confira os dados antes de finalizar a transferência.
@@ -332,25 +377,21 @@
         </div>
       </section>
 
-      <section id="contato" class="contact-section" aria-label="Canais de contato e redes sociais">
+      <section id="contato" class="content-section contact-section" aria-label="Canais de contato e redes sociais">
         <div class="section-heading">
           <p class="eyebrow">Contato</p>
-          <h2>Acompanhe a igreja nas redes e fale conosco.</h2>
+          <h2>Acompanhe a igreja e <em>fale conosco</em></h2>
         </div>
 
         <div class="social-grid">
           <a
-            class="social-card"
+            class="social-card brand-instagram"
             href="https://www.instagram.com/ipdojardimdagloria/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="social-icon instagram-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" role="img">
-                <rect x="5" y="5" width="14" height="14" rx="4"></rect>
-                <circle cx="12" cy="12" r="3.2"></circle>
-                <circle cx="16.4" cy="7.7" r="1"></circle>
-              </svg>
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path class="stroke" d="M7.5 2.8h9A4.7 4.7 0 0 1 21.2 7.5v9a4.7 4.7 0 0 1-4.7 4.7h-9a4.7 4.7 0 0 1-4.7-4.7v-9a4.7 4.7 0 0 1 4.7-4.7Z"/><circle class="stroke" cx="12" cy="12" r="4.1"/><circle cx="17.8" cy="6.4" r="1.2"/></svg>
             </span>
             <span>
               <strong>Instagram</strong>
@@ -359,16 +400,13 @@
           </a>
 
           <a
-            class="social-card"
+            class="social-card brand-youtube"
             href="https://www.youtube.com/@IPdoJardimdaGloria"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="social-icon youtube-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" role="img">
-                <rect x="3.8" y="6.8" width="16.4" height="10.4" rx="3"></rect>
-                <path d="M10.5 9.2v5.6l4.8-2.8z"></path>
-              </svg>
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
             </span>
             <span>
               <strong>YouTube</strong>
@@ -377,15 +415,13 @@
           </a>
 
           <a
-            class="social-card"
+            class="social-card brand-facebook"
             href="https://www.facebook.com/IPdoJardimDaGloria"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="social-icon facebook-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" role="img">
-                <path d="M14 8.2h2.1V5.1c-.4-.1-1.7-.2-3.2-.2-3.1 0-5.2 1.9-5.2 5.4v3H4.4v3.5h3.3V24h4v-7.2h3.3l.5-3.5h-3.8v-2.6c0-1 .3-2.5 2.3-2.5z"></path>
-              </svg>
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
             </span>
             <span>
               <strong>Facebook</strong>
@@ -394,16 +430,13 @@
           </a>
 
           <a
-            class="social-card"
+            class="social-card brand-whatsapp"
             href="https://wa.me/551155496215"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="social-icon whatsapp-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" role="img">
-                <path d="M5.2 18.8 6 15.7A7.5 7.5 0 1 1 9.1 18l-3.9.8z"></path>
-                <path d="M9.3 8.7c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.8c.1.3.1.5-.1.7l-.5.6c.7 1.1 1.5 1.9 2.8 2.5l.7-.8c.2-.2.4-.3.7-.2l1.8.8c.3.1.4.3.4.6v.5c0 .4-.2.6-.5.8-.6.4-1.4.6-2.3.5-2.8-.4-5.7-3-6.4-5.7-.2-.8 0-1.6.4-2.1z"></path>
-              </svg>
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.55 14.9L2 22l5.25-1.38A9.98 9.98 0 1 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.96 3.84Zm4.51-6.15c-.25-.13-1.46-.72-1.69-.81-.22-.08-.38-.12-.55.13-.16.25-.63.8-.77.96-.14.17-.29.19-.53.07-.25-.13-1.05-.39-2-1.23a7.5 7.5 0 0 1-1.39-1.73c-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.55-1.32-.76-1.81-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31c-.22.25-.86.84-.86 2.04 0 1.2.88 2.35 1 2.51.13.17 1.73 2.63 4.18 3.69.59.25 1.05.4 1.41.51.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.47-.28Z"/></svg>
             </span>
             <span>
               <strong>WhatsApp</strong>
@@ -413,27 +446,48 @@
         </div>
       </section>
 
-      <footer class="site-footer">
+      <footer class="site-footer on-dark">
+        <div class="footer-photo duotone" aria-hidden="true">
+          <img src="imagens/cruz.jpg" alt="" loading="lazy" />
+        </div>
         <div class="footer-content">
-          <strong>Igreja Presbiteriana do Jardim da Glória</strong>
-          <a
-            class="address-link"
-            href="https://www.google.com/maps/search/?api=1&query=Avenida%20Lacerda%20Franco%2C%201474%2C%20Cambuci%2C%20S%C3%A3o%20Paulo%20-%20SP"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Avenida Lacerda Franco, 1474, Cambuci - São Paulo - SP
-          </a>
+          <div class="footer-brand">
+            <img
+              class="footer-logo"
+              src="imagens/logos/ipjg-horizontal-branca.svg"
+              width="240"
+              height="107"
+              alt="Igreja Presbiteriana do Jardim da Glória"
+            />
+            <p>Reformada e confessional desde 1961</p>
+            <a class="back-to-top" href="#inicio">Voltar ao início</a>
+          </div>
           <div class="map-frame" aria-label="Mapa com a localização da igreja">
             <iframe
               title="Mapa da Igreja Presbiteriana do Jardim da Glória"
-              src="https://www.google.com/maps?q=Avenida%20Lacerda%20Franco%2C%201474%2C%20Cambuci%2C%20S%C3%A3o%20Paulo%20-%20SP&output=embed"
+              src="https://www.google.com/maps?q=Avenida%20Lacerda%20Franco%2C%201474%2C%20Aclima%C3%A7%C3%A3o%2C%20S%C3%A3o%20Paulo%20-%20SP&output=embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
             ></iframe>
           </div>
         </div>
-        <a href="#inicio">Voltar ao início</a>
+        <div class="footer-signature">
+          <a
+            class="address-link"
+            href="https://www.google.com/maps/search/?api=1&query=Avenida%20Lacerda%20Franco%2C%201474%2C%20Aclima%C3%A7%C3%A3o%2C%20S%C3%A3o%20Paulo%20-%20SP"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Av. Lacerda Franco, 1474 · Aclimação · São Paulo
+          </a>
+          <a
+            href="https://www.instagram.com/ipdojardimdagloria/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @ipdojardimdagloria
+          </a>
+        </div>
       </footer>
     </main>
     <script>
@@ -515,6 +569,41 @@
       if (pixCopyButton) {
         pixCopyButton.addEventListener("click", copyPixKey);
       }
+    </script>
+    <script>
+      // Cabeçalho: compacta (logo horizontal → símbolo) ao rolar e abre o menu no celular.
+      (function () {
+        const header = document.querySelector("[data-site-header]");
+        const menuButton = document.querySelector("[data-menu-button]");
+        if (!header || !menuButton) return;
+
+        function updateHeader() {
+          header.classList.toggle("is-compact", window.scrollY > 48);
+        }
+
+        function setMenu(open) {
+          header.classList.toggle("is-open", open);
+          menuButton.setAttribute("aria-expanded", String(open));
+        }
+
+        window.addEventListener("scroll", updateHeader, { passive: true });
+        updateHeader();
+
+        menuButton.addEventListener("click", function () {
+          setMenu(!header.classList.contains("is-open"));
+        });
+        header.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setMenu(false);
+          });
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && header.classList.contains("is-open")) {
+            setMenu(false);
+            menuButton.focus();
+          }
+        });
+      })();
     </script>
   </body>
 </html>
